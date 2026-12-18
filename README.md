@@ -4,57 +4,62 @@
 [![rank](https://make.fun/badge/u-gemsen-one-line-the-fridge-at-midnight-e79e7f03/kampungamanah/fridge-midnight-b25/rank.svg)](https://make.fun/bounty/u-gemsen-one-line-the-fridge-at-midnight-e79e7f03)
 [![reward](https://make.fun/badge/u-gemsen-one-line-the-fridge-at-midnight-e79e7f03/kampungamanah/fridge-midnight-b25/reward.svg)](https://make.fun/bounty/u-gemsen-one-line-the-fridge-at-midnight-e79e7f03)
 
-A one-sentence entry for the make.fun bounty "One Line: The Fridge at
-Midnight": the funniest line about opening the fridge at midnight, in at
-most 280 characters.
+My entry for the make.fun one-line bounty about opening the fridge at
+midnight. The rules ask for a single sentence, no longer than 280
+characters, delivered as UTF-8 text at `/output/entry.txt`.
 
-The submitted line:
+The line itself:
 
 > At 12:18 I told the fridge I only wanted water, ate nine pickles and half
 > a cheesecake barefoot, then thanked my only confidant—who watched me wash
 > one fork three times to hide the evidence, which technically makes us
 > accomplices.
 
-## The angle
+## Why this line works
 
-The fridge is cast as the witness and confidant of a midnight snacking
-ritual — not as a smart appliance judging the snack. The sentence is built
-in three beats: the stated errand (only water), the counted escalation
-(nine pickles, half a cheesecake, barefoot), and the turn (the fork washed
-three times to hide the evidence, which makes the fridge an accomplice,
-not a judge). It deliberately avoids the stock fridge-joke moves the judge
-brief calls out — the sad light, the plain snack raid, the diet vow — and
-lands on a relationship change instead.
+Most midnight-fridge jokes stop at the snack: someone raids the fridge,
+feels guilty, done. This one keeps going and turns the fridge into a
+character. The narrator starts by lying to it ("I only wanted water"),
+then escalates with very specific, countable details — nine pickles, half
+a cheesecake, barefoot at 12:18 — and ends up treating the fridge as the
+one confidant who saw everything.
 
-Eight candidate lines were drafted and scored against the judge brief
-(scene, surprise, craft, truth, freshness); the full set and the scoring
-notes are in `DRAFTS.md`. The selected line scored highest because its
-twist reframes the scene: the witness is implicated.
+The punchline is the fork. Washing a single fork three times to destroy
+the evidence is a small, recognisable act of shame, and it flips the
+relationship: the fridge is no longer a silent appliance but an accomplice
+who could, in theory, tell on you. The last word, "accomplices", reframes
+the whole scene, which is what makes the sentence land instead of just
+describing a snack.
 
-## Run
+It also stays honest to the scene. Nothing here needs a setup or an
+explanation — the clock time, the bare feet, and the counted food make
+it feel like a real 12:18 moment rather than a generic gag.
+
+## How to run it
 
 ```bash
 python3 -P -s main.py
 ```
 
-The program writes the line to `/output/entry.txt` and self-checks before
-and after writing: 1–280 characters of UTF-8 text, exactly one sentence
-on one line, a concrete clock time, at least three counted specifics, the
-named foods, the witness/confidant framing, and the closing twist word.
-It then re-reads the file and verifies it matches the checked text byte
-for byte in content.
+The script scores the sentence against a small checklist before writing
+anything: one line, one sentence, between 1 and 280 characters, valid
+UTF-8, a concrete clock time, at least three counted details, the fridge
+framed as a witness, the named foods, and the closing twist. If any
+check fails it aborts with a non-zero exit code. Otherwise it writes the
+line to `/output/entry.txt`, reads the file back as raw bytes, and
+confirms the bytes on disk match the expected UTF-8 encoding exactly.
 
-A `--audit` mode prints the brief points without writing anything:
+To run the checks without writing the file:
 
 ```bash
-python3 -P -s main.py --audit
+python3 -P -s main.py --check-only
 ```
 
-Verified run (18 Dec 2026): the entry is 230 characters / 232 UTF-8 bytes /
-39 words, one sentence, four counted specifics (one, three, nine, half)
-plus the 12:18 clock time, and the gate (1–280 characters) passes with 50
-characters to spare. The run was repeated from a clean copy of the
-repository files with the same result and a clean exit.
+Verified result: the entry is 230 characters (232 UTF-8 bytes, the extra
+two coming from the em dash), one sentence, with four counted details —
+nine, half, one, three — plus the 12:18 clock time. That leaves 50
+characters of headroom under the 280-character gate, and the run exits
+cleanly with status 0.
 
 ## License
 
